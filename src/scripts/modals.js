@@ -85,7 +85,10 @@ function openProfile(user) {
     let badges = '';
     let colors;
 
-    getUser(user).then(data => {
+    getUser(user).then(async data => {
+        const friends = await getFriends();
+        const isFriend = friends && friends.friends && friends.friends.some(friend => (typeof friend === 'string' ? friend : friend._id) === data._id);
+
         md.disable(['image']);
         const regex = /\[(.*?)\]/;
         let match = data.quote.match(regex);
@@ -149,6 +152,7 @@ function openProfile(user) {
             <div class="profile-section info"><span>Joined: ${new Date(data.created * 1000).toLocaleDateString()}</span><span class="divider"></span><span>${recent}</span></div>
             <div class="menu-options">
             ${data._id !== storage.get('username') ? `<div class="menu-button" onclick="openUserChat('${data._id}')"><span>Send DM</span>${icon.arrow}</div>` : ``}
+            ${data._id !== storage.get('username') && !isFriend && !blockedUsers[data._id] ? `<div class="menu-button" onclick="addFriend('${data._id}')"><span>Send friend request</span>${icon.arrow}</div>` : ``}
             ${moderator ? `<div class="menu-button"><span>Moderate</span>${icon.arrow}</div>` : ``}
             </div>
             <div class="menu-options">

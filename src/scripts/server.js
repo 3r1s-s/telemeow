@@ -800,6 +800,34 @@ async function getFriends() {
     }
 }
 
+function addFriend(username) {
+    closeModal();
+    fetch(`${api}/users/${username}/relationship`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+            "token": storage.get("token")
+        },
+        body: JSON.stringify({ state: 1 })
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            openAlert({
+                title: 'Sent',
+                message: `${username} has been sent a friend request.`
+            });
+        })
+        .catch(error => {
+            console.error("error:", error);
+            openAlert({
+                title: 'Error',
+                message: `Unable to add ${username} as a friend.`
+            });
+        });
+}
+
 function removeFriend(username) {
     closeAlert();
     fetch(`${api}/users/${username}/relationship`, {
