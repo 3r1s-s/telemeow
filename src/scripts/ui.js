@@ -4,7 +4,7 @@ let touchEndX = 0;
 const slideThreshhold = 100;
 const arrow = document.querySelector('.arrow-indicator');
 
-window.addEventListener('touchstart', function(event) {
+window.addEventListener('touchstart', function (event) {
     if (page === 'chats' || page === 'settings' || page === 'login') {
         return;
     }
@@ -16,7 +16,7 @@ window.addEventListener('touchstart', function(event) {
     }
 }, false);
 
-window.addEventListener('touchmove', function(event) {
+window.addEventListener('touchmove', function (event) {
     if (page === 'chats' || page === 'settings' || page === 'login') {
         return;
     }
@@ -28,7 +28,7 @@ window.addEventListener('touchmove', function(event) {
     }
 }, false);
 
-window.addEventListener('touchend', function(event) {
+window.addEventListener('touchend', function (event) {
     if (page === 'chats' || page === 'settings' || page === 'login') {
         return;
     }
@@ -71,12 +71,12 @@ function setTheme() {
             document.querySelector('html').classList.add('light');
         } else if (theme.get() === 'system') {
             if (window.matchMedia) {
-            const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-            if (systemDark.matches) {
-            } else {
-                document.querySelector('html').classList.add('light');
+                const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+                if (systemDark.matches) {
+                } else {
+                    document.querySelector('html').classList.add('light');
+                }
             }
-        }
         } else if (theme.get() === 'catppuccin-macchiato') {
             document.querySelector('html').classList.add('catppuccin-macchiato');
         } else if (theme.get() === 'oled') {
@@ -91,7 +91,7 @@ function setTheme() {
     }
 
     if (page === 'settings.appearance') {
-        if (document.querySelector(`.theme-option.selected`)) {            
+        if (document.querySelector(`.theme-option.selected`)) {
             document.querySelector('.theme-option.selected').classList.remove('selected');
         }
         if (theme.get()) {
@@ -113,7 +113,7 @@ function formatSize(bytes) {
 function meowerEmojis(content, emojis) {
     for (const emoji of emojis) {
         const tag = `&lt;:${emoji._id}&gt;`;
-        const replacement = `<img src="https://uploads.meower.org/emojis/${emoji._id}" alt=":${emoji.name.sanitize()}:" title=":${emoji.name.sanitize()}:" class="emoji${content.trim() === `<p>${tag}</p>` ? ' big' : ''}" onclick="emojiInfoModal(${JSON.stringify(emoji).replace(/\"/g, '&quot;')})">`;
+        const replacement = `<img src="${uploads}/emojis/${emoji._id}" alt=":${emoji.name.sanitize()}:" title=":${emoji.name.sanitize()}:" class="emoji${content.trim() === `<p>${tag}</p>` ? ' big' : ''}" onclick="emojiInfoModal(${JSON.stringify(emoji).replace(/\"/g, '&quot;')})">`;
         content = content.replaceAll(tag, replacement);
     }
     return content;
@@ -192,8 +192,8 @@ function copy(text) {
 }
 
 function avatar(data) {
-    const avatarUrl = data.avatar 
-        ? `https://uploads.meower.org/icons/${data.avatar}` 
+    const avatarUrl = data.avatar
+        ? `${uploads}/icons/${data.avatar}`
         : `src/assets/images/default.jpg`;
 
     return {
@@ -205,26 +205,26 @@ function avatar(data) {
 function postEmbeds(links) {
     if (links) {
         let embeddedElements = [];
-        
+
         links.forEach(link => {
             const baseURL = link.split('?')[0];
             const fileExtension = baseURL.split('.').pop().toLowerCase();
             const fileName = baseURL.split('/').pop();
-            
+
             let embeddedElement;
-            
+
             if (link.includes('tenor.com') && settings.get('enableTenor') === 'true') {
                 const tenorRegex = /\d+$/;
                 const tenorMatch = link.match(tenorRegex);
                 const tenorId = tenorMatch ? tenorMatch[0] : null;
-                
+
                 if (tenorId) {
                     embeddedElement = document.createElement('div');
                     embeddedElement.className = 'tenor-gif-embed';
                     embeddedElement.setAttribute('data-postId', tenorId);
                     embeddedElement.setAttribute('data-share-method', 'host');
                     embeddedElement.setAttribute('data-style', 'width: 100%; height: 100%; border-radius: 5px; max-width: 400px; aspect-ratio: 1 / 1; max-height: 400px;');
-                    
+
                     embeddedElement.classList.add("media");
 
                     embeddedElements.push(embeddedElement);
@@ -249,15 +249,15 @@ function jumpTop() {
     }
 }
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
     if (settings.get('sendOnReturn') === 'true') {
         if (messageInput() !== 'null' && messageInput() === document.activeElement && event.key === "Enter" && !event.shiftKey) {
             event.preventDefault();
             sendPost();
         }
     }
-    
-    if (event.keyCode >= 48 && event.keyCode <= 90 && messageInput() !== 'null' && messageInput() === document.activeElement && settings.get('invisibleTyping') === 'false' && lastTyped+3000 < Date.now()) {
+
+    if (event.keyCode >= 48 && event.keyCode <= 90 && messageInput() !== 'null' && messageInput() === document.activeElement && settings.get('invisibleTyping') === 'false' && lastTyped + 3000 < Date.now()) {
         lastTyped = Date.now();
         fetch(`https://api.meower.org/${page === "home" ? "" : "chats/"}${page}/typing`, {
             method: "POST",

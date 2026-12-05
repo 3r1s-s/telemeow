@@ -23,7 +23,7 @@ function emojiModal(id) {
         chatButton.id = chat._id;
         let chatIcon
         if (chat.icon) {
-            chatIcon = `https://uploads.meower.org/icons/${chat.icon}`;
+            chatIcon = `${uploads}/icons/${chat.icon}`;
         } else {
             chatIcon = 'src/assets/images/chat.jpg';
         }
@@ -32,7 +32,7 @@ function emojiModal(id) {
         chatsRow.appendChild(chatButton);
     }
 
-    const emojis = ["😃","😄","😁","😆","😅","😂","😭","😔","💀","😉","😗","😚","😘","😍","👍","👎", "👋","🍪"];
+    const emojis = ["😃", "😄", "😁", "😆", "😅", "😂", "😭", "😔", "💀", "😉", "😗", "😚", "😘", "😍", "👍", "👎", "👋", "🍪"];
     emojis.forEach(emoji => {
         const emojiButton = document.createElement("div");
         emojiButton.classList.add("emoji-button");
@@ -48,8 +48,8 @@ function emojiModal(id) {
     });
 
     openModal({
-    bodyStyle: `overflow: hidden;height: 100%;`,
-    body: `
+        bodyStyle: `overflow: hidden;height: 100%;`,
+        body: `
     <div class="emojis-outer">
         ${emojiRow.outerHTML}
         ${chatEmojis.outerHTML}
@@ -58,7 +58,7 @@ function emojiModal(id) {
     `});
 
     document.querySelectorAll('.chat-emoji-button').forEach(button => {
-        button.onclick = function() {
+        button.onclick = function () {
             emojiPage(chatCache[button.id].emojis, id);
         };
     });
@@ -78,8 +78,8 @@ function emojiPage(customEmojis, id) {
     for (const emoji of customEmojis) {
         const emojiDiv = document.createElement('div');
         emojiDiv.classList.add('emoji-button');
-        emojiDiv.style.backgroundImage = `url('https://uploads.meower.org/emojis/${emoji._id}')`;
-        emojiDiv.onclick = function() {
+        emojiDiv.style.backgroundImage = `url('${uploads}/emojis/${emoji._id}')`;
+        emojiDiv.onclick = function () {
             if (id) {
                 reactPost(id, emoji._id);
             } else {
@@ -106,19 +106,19 @@ function addEmoji(emoji) {
 
 function reactPost(id, emoji, remove) {
     if (remove) {
-        fetch(`https://api.meower.org/posts/${id}/reactions/${encodeURIComponent(emoji)}/@me`, {
+        fetch(`${api}/posts/${id}/reactions/${encodeURIComponent(emoji)}/@me`, {
             method: "DELETE",
             headers: {
                 token: storage.get("token")
             }
         });
     } else {
-        fetch(`https://api.meower.org/posts/${id}/reactions/${encodeURIComponent(emoji)}`, {
+        fetch(`${api}/posts/${id}/reactions/${encodeURIComponent(emoji)}`, {
             method: "POST",
             headers: {
                 token: storage.get("token")
             }
         });
     }
-        closeModal();
+    closeModal();
 }

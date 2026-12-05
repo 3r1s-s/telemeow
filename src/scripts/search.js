@@ -8,7 +8,7 @@ function searchPage() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.style = ``;
 
     content.innerHTML = `
@@ -72,7 +72,7 @@ function searchResults() {
         chatResult.classList.add('search-result');
         chatResult.setAttribute('onclick', `chatPage('${chat._id}')`);
         chatResult.innerHTML = `
-            <div class="avatar-result" style="--image: url(${chat.icon ? `https://uploads.meower.org/icons/${chat.icon}` : `src/assets/images/chat.jpg`});"></div>
+            <div class="avatar-result" style="--image: url(${chat.icon ? `${uploads}/icons/${chat.icon}` : `src/assets/images/chat.jpg`});"></div>
             <span class="search-result-name">${chat.nickname.sanitize()}</span>
         `;
         chatsResults.append(chatResult);
@@ -85,7 +85,7 @@ function createSearchPost(data) {
     let attachments = document.createElement('div');
     attachments.classList.add('post-attachments');
     if (data.attachments && data.attachments.length > 2 && settings.get('disableMosaic') !== 'true') attachments.classList.add('attachment-grid');
-    if (data.attachments) {        
+    if (data.attachments) {
         data.attachments.forEach(attachment => {
             const g = attach(attachment);
             attachments.appendChild(g);
@@ -99,11 +99,11 @@ function createSearchPost(data) {
 
     let reactions = document.createElement('div');
     reactions.classList.add('post-reactions');
-    if (data.reactions) {        
+    if (data.reactions) {
         data.reactions.forEach(reaction => {
             let emoji;
             if (!reaction.emoji.match(/[\u1000-\uFFFF]/)) {
-                emoji = `<img class="emoji" src="https://uploads.meower.org/emojis/${reaction.emoji.sanitize()}">`;
+                emoji = `<img class="emoji" src="${uploads}/emojis/${reaction.emoji.sanitize()}">`;
             } else {
                 emoji = reaction.emoji;
             }
@@ -119,7 +119,7 @@ function createSearchPost(data) {
 
     let replies = document.createElement('div');
     replies.classList.add('post-replies');
-    if (data.reply_to) {        
+    if (data.reply_to) {
         data.reply_to.forEach(reply => {
             if (reply) {
                 if (blockedUsers[reply.author._id]) {

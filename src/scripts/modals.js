@@ -19,13 +19,13 @@ function openModal(data) {
             bodyElement.classList.add("modal-body");
             bodyElement.innerHTML = data.body;
             if (data.bodyStyle) {
-                if (bodyElement) {    
+                if (bodyElement) {
                     bodyElement.style = data.bodyStyle;
                 }
             }
             modalInner.append(bodyElement);
         }
-        
+
         if (data.style) {
             modal.style = data.style;
         } else {
@@ -90,12 +90,12 @@ function openProfile(user) {
         const regex = /\[(.*?)\]/;
         let match = data.quote.match(regex);
         pronouns = match ? match[1] : "";
-        
+
         quote = data.quote.replace(regex, '');
         const lastfm = data.quote.match(/\|lastfm:([^|]+)\|/);
         lastfmuser = lastfm ? lastfm[1] : undefined;
         quote = md.render(quote.replace(/\|lastfm:[^|]+\|/, '').trim()).replace(/<a(.*?)>/g, '<a$1 target="_blank">');
-        
+
         if (userList.map(u => u.toLowerCase()).includes(user.toLowerCase())) {
             attention = 'online';
             recent = 'Online';
@@ -117,7 +117,7 @@ function openProfile(user) {
             badges += icon.heart;
         }
 
-        openModal({ 
+        openModal({
             style: `
                 --banner-color: #${data.avatar_color === '!color' ? '000000' : data.avatar_color};
             `,
@@ -186,7 +186,7 @@ function openProfile(user) {
 
 function postModal(id) {
     let author = postCache[page].find(p => p._id === id).author._id;
-    openModal({ 
+    openModal({
         id: `post-${id}`,
         body: `
         <div class="post-modal-button" onclick="reply('${id}')"><div>Reply</div><div class="post-modal-icon">${icon.reply}</div></div>
@@ -202,7 +202,7 @@ function postModal(id) {
         <div class="post-modal-button" ><div>Report</div><div class="post-modal-icon">${icon.report}</div></div>
         `,
         style: `height: auto; min-height: 60%;`,
-     });
+    });
 }
 
 function openAlert(data) {
@@ -385,12 +385,12 @@ function closeImage() {
     modalOuter.classList.remove("open");
 
     const video = document.querySelector("video.image-view");
-    if (video ) {
+    if (video) {
         video.pause();
     }
 
     setTimeout(() => {
-        if (video ) {
+        if (video) {
             video.removeAttribute("src");
             video.load();
         }
@@ -416,14 +416,15 @@ function homeModal() {
     });
 
     Promise.all(promises).then(() => {
-        openModal({title: 'Home', body: `${userSection.outerHTML}`});
+        openModal({ title: 'Home', body: `${userSection.outerHTML}` });
     });
 }
 
 function emojiInfoModal(data) {
-    openModal({style: `height: auto; min-height: 20%;` , body: `
+    openModal({
+        style: `height: auto; min-height: 20%;`, body: `
         <div style="display:flex;align-items:center;gap:10px;padding:10px;padding-bottom:0;box-sizing:border-box;">
-            <img src="https://uploads.meower.org/emojis/${data._id}" alt=":${data.name.sanitize()}:" title=":${data.name.sanitize()}:" class="emoji-icon">
+            <img src="${uploads}/emojis/${data._id}" alt=":${data.name.sanitize()}:" title=":${data.name.sanitize()}:" class="emoji-icon">
             <div style="display:flex;flex-direction:column;gap:2px;">
                 <span style="font-size: 1.25em;font-weight: 600;" class="interact" onclick="copy('<:${data._id}>');tooltip({title:'Copied!',icon:icon.copy})">:${data.name.sanitize()}:</span>
                 <span style="font-size: 1em;font-weight: 400;">You can use this emoji anywhere.</span>

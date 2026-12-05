@@ -16,7 +16,7 @@ function setCaches() {
 function main() {
     serverWebSocket = new WebSocket(server);
 
-    serverWebSocket.addEventListener('error', function(event) {
+    serverWebSocket.addEventListener('error', function (event) {
         console.error(event);
     });
 
@@ -28,13 +28,13 @@ function main() {
             if (storage.get("token") != undefined && storage.get("username") != undefined) {
                 console.info("Logging in...");
                 serverWebSocket.send(JSON.stringify({
-                cmd: "authpswd",
-                val: {
-                    username: storage.get("username"),
-                    pswd: storage.get("token"),
-                },
-                listener: "auth",
-            }));
+                    cmd: "authpswd",
+                    val: {
+                        username: storage.get("username"),
+                        pswd: storage.get("token"),
+                    },
+                    listener: "auth",
+                }));
             } else {
                 loginPage();
             };
@@ -46,7 +46,7 @@ function main() {
             setCaches();
             main();
 
-            if (page === "chats" ) {
+            if (page === "chats") {
                 chatsPage();
             } else if (chatCache[page]) {
                 chatPage(page);
@@ -56,12 +56,12 @@ function main() {
             return;
         }
         console.info("Connection closed attempting to reconnect...");
-        tooltip({'title':"Disconnected!",'icon':icon.alert});
+        tooltip({ 'title': "Disconnected!", 'icon': icon.alert });
         reconnecting = true;
         setTimeout(() => {
             main();
             setCaches();
-            if (page === "chats" ) {
+            if (page === "chats") {
                 chatsPage();
             } else if (chatCache[page]) {
                 chatPage(page);
@@ -89,11 +89,11 @@ function main() {
 
                 if (reconnecting) {
                     reconnecting = false;
-                    tooltip({'title':"Reconnected!", 'icon':icon.check});
+                    tooltip({ 'title': "Reconnected!", 'icon': icon.check });
                 }
 
                 getUser(data.val.username);
-                
+
                 data.val.chats.forEach((chat) => {
                     chatCache[chat._id] = chat;
                 });
@@ -126,7 +126,7 @@ function main() {
             postCache[postOrigin].unshift(post);
             if (page === postOrigin) {
                 document.querySelector(".posts").insertAdjacentHTML('afterbegin', createPost(post));
-                
+
             } else {
                 if (postCache[postOrigin].length > 25) postCache[postOrigin].length = 25;
             }
@@ -160,39 +160,39 @@ function main() {
                 if (page === postOrigin) {
                     if (document.getElementById(data.val._id)) {
                         document.getElementById(data.val._id).outerHTML = createPost(data.val);
-                    } 
+                    }
                 }
             }
         } else if (data.cmd === "post_reaction_add" || data.cmd === "post_reaction_remove") {
             if (postCache[data.val.chat_id]) {
                 const index = postCache[data.val.chat_id].findIndex(post => post._id === data.val.post_id);
                 if (index !== -1) {
-                const post = postCache[data.val.chat_id][index];
-                const reactionIndex = post.reactions.findIndex(r => r.emoji === data.val.emoji);
-                if (reactionIndex === -1) {
-                    if (data.cmd === "post_reaction_add") {
-                        post.reactions.push({ count: 1, emoji: data.val.emoji, user_reacted: data.val.username === storage.get("username") });
-                    }
-                } else {
-                    if (data.cmd === "post_reaction_add") {
-                        const reacted = data.val.username === storage.get("username") || post.reactions[reactionIndex].user_reacted;
-                        post.reactions[reactionIndex] = {
-                            count: post.reactions[reactionIndex].count += 1,
-                            emoji: data.val.emoji,
-                            user_reacted: reacted
-                        };
-                    } else if (data.cmd === "post_reaction_remove") {
-                        post.reactions[reactionIndex] = {
-                            count: post.reactions[reactionIndex].count - 1,
-                            emoji: data.val.emoji,
-                            user_reacted: data.val.username !== storage.get("username")
-                        };
-                        if (post.reactions[reactionIndex].count <= 0) {
-                            post.reactions.splice(reactionIndex, 1);
+                    const post = postCache[data.val.chat_id][index];
+                    const reactionIndex = post.reactions.findIndex(r => r.emoji === data.val.emoji);
+                    if (reactionIndex === -1) {
+                        if (data.cmd === "post_reaction_add") {
+                            post.reactions.push({ count: 1, emoji: data.val.emoji, user_reacted: data.val.username === storage.get("username") });
+                        }
+                    } else {
+                        if (data.cmd === "post_reaction_add") {
+                            const reacted = data.val.username === storage.get("username") || post.reactions[reactionIndex].user_reacted;
+                            post.reactions[reactionIndex] = {
+                                count: post.reactions[reactionIndex].count += 1,
+                                emoji: data.val.emoji,
+                                user_reacted: reacted
+                            };
+                        } else if (data.cmd === "post_reaction_remove") {
+                            post.reactions[reactionIndex] = {
+                                count: post.reactions[reactionIndex].count - 1,
+                                emoji: data.val.emoji,
+                                user_reacted: data.val.username !== storage.get("username")
+                            };
+                            if (post.reactions[reactionIndex].count <= 0) {
+                                post.reactions.splice(reactionIndex, 1);
+                            }
                         }
                     }
-                }
-                postCache[data.val.chat_id][index] = post;
+                    postCache[data.val.chat_id][index] = post;
                 }
                 if (page === data.val.chat_id) {
                     document.getElementById(data.val.post_id).outerHTML = createPost(postCache[data.val.chat_id][index]);
@@ -228,9 +228,9 @@ function main() {
                 delete postCache[data.val.chat_id];
             }
         } else if (data.cmd == "update_profile") {
-            return new Promise((resolve, reject) => {      
-                const username = data.val._id;  
-                fetch(`https://api.meower.org/users/${username}`)
+            return new Promise((resolve, reject) => {
+                const username = data.val._id;
+                fetch(`${api}/users/${username}`)
                     .then(resp => resp.json())
                     .then(data => {
                         usersCache[username] = data;
@@ -254,13 +254,14 @@ function main() {
                 `;
             }
         }
-}}
+    }
+}
 
 function getUser(username) {
     return new Promise((resolve, reject) => {
         if (username in usersCache) return resolve(usersCache[username]);
 
-        fetch(`https://api.meower.org/users/${username}`)
+        fetch(`${api}/users/${username}`)
             .then(resp => resp.json())
             .then(data => {
                 usersCache[username] = data;
@@ -276,28 +277,28 @@ function getUser(username) {
 function getChat(chatId) {
     if (!["home", "inbox", "livechat"].includes(chatId)) {
         if (!chatCache[chatId]) {
-            fetch(`https://api.meower.org/chats/${chatId}`, {
-                headers: {token: localStorage.getItem("token")}
+            fetch(`${api}/chats/${chatId}`, {
+                headers: { token: localStorage.getItem("token") }
             })
-            .then(response => {
-                if (!response.ok) {
-                    if (response.status === 404) {
-                        throw new Error("Chat not found");
-                    } else {
-                        throw new Error('Network response was not ok');
+                .then(response => {
+                    if (!response.ok) {
+                        if (response.status === 404) {
+                            throw new Error("Chat not found");
+                        } else {
+                            throw new Error('Network response was not ok');
+                        }
                     }
-                }
-                return response.json();
-            })
-            .then(data => {
-                chatCache[chatId] = data;
-            })
-            .catch(e => {
-                openAlert({
-                    title: "Error",
-                    message: `Unable to open chat: ${e}`
+                    return response.json();
+                })
+                .then(data => {
+                    chatCache[chatId] = data;
+                })
+                .catch(e => {
+                    openAlert({
+                        title: "Error",
+                        message: `Unable to open chat: ${e}`
+                    });
                 });
-            });
         }
         return Promise.resolve(chatCache[chatId]);
     }
@@ -310,8 +311,8 @@ async function loadPosts(pageNo) {
     const chatId = page.valueOf();
     if (!(chatId in postCache)) postCache[chatId] = [];
 
-    const cacheSkip = (pageNo-1) * 25;
-    const cachedPosts = postCache[chatId].slice(cacheSkip, (cacheSkip+25)+1);
+    const cacheSkip = (pageNo - 1) * 25;
+    const cachedPosts = postCache[chatId].slice(cacheSkip, (cacheSkip + 25) + 1);
     for (const post of cachedPosts) {
         posts.innerHTML += createPost(post);
     }
@@ -325,7 +326,7 @@ async function loadPosts(pageNo) {
     else if (chatId === "inbox") path = "/inbox"
     else path = `/posts/${chatId}`;
 
-    const response = await fetch(`https://api.meower.org${path}?page=${pageNo}`, {
+    const response = await fetch(`${api}${path}?page=${pageNo}`, {
         headers: {
             token: storage.get("token")
         }
@@ -374,26 +375,26 @@ function openUserChat(username) {
         }
     }
 
-    fetch(`https://api.meower.org/users/${username}/dm`, {
+    fetch(`${api}/users/${username}/dm`, {
         method: 'GET',
         headers: {
             'token': storage.get('token')
         }
     })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        return response.json();
-    })
-    .then(data => {
-        chatCache[data._id] = data;
-        chatPage(data._id);
-        closeModal();
-    })
-    .catch(error => {
-        console.error('There was a problem with the fetch operation:', error);
-    });
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            chatCache[data._id] = data;
+            chatPage(data._id);
+            closeModal();
+        })
+        .catch(error => {
+            console.error('There was a problem with the fetch operation:', error);
+        });
 }
 
 async function sendPost() {
@@ -405,7 +406,7 @@ async function sendPost() {
     const editWrapper = document.querySelector(".edit-wrapper");
 
     if (editWrapper.hasAttribute("data-post-id")) {
-        fetch(`https://api.meower.org/posts?id=${editWrapper.getAttribute("data-post-id")}`, {
+        fetch(`${api}/posts?id=${editWrapper.getAttribute("data-post-id")}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -463,7 +464,7 @@ async function sendPost() {
             }));
         });
 
-        const response = await fetch(`https://api.meower.org/${page === "home" ? "home" : `posts/${page}`}`, {
+        const response = await fetch(`${api}/${page === "home" ? "home" : `posts/${page}`}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -518,7 +519,7 @@ function renderTyping() {
 }
 async function deletePost(postid) {
     try {
-        const response = await fetch(`https://api.meower.org/posts?id=${postid}`, {
+        const response = await fetch(`${api}/posts?id=${postid}`, {
             method: "DELETE",
             headers: {
                 "token": storage.get("token")
@@ -527,7 +528,7 @@ async function deletePost(postid) {
 
         if (response.ok) {
             closeModal();
-            tooltip({'title':"Post Deleted!",'icon':icon.check});
+            tooltip({ 'title': "Post Deleted!", 'icon': icon.check });
         } else {
             console.error(`Error deleting post with ID ${postid}: ${response.status} - ${response.statusText}`);
         }
@@ -557,10 +558,10 @@ function saveProfile() {
 
     const xhttp = new XMLHttpRequest();
 
-    xhttp.onreadystatechange = function() {
+    xhttp.onreadystatechange = function () {
         if (this.readyState == 4) {
             if (this.status == 200) {
-                tooltip({'title':"Profile Updated!",'icon':icon.check});
+                tooltip({ 'title': "Profile Updated!", 'icon': icon.check });
                 settingsProfile();
             } else {
                 openAlert({
@@ -571,7 +572,7 @@ function saveProfile() {
         }
     };
 
-    xhttp.open("PATCH", "https://api.meower.org/me/config");
+    xhttp.open("PATCH", `${api}/me/config`);
 
     xhttp.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
     xhttp.setRequestHeader("token", storage.get("token"));
@@ -584,13 +585,13 @@ function saveProfile() {
     if (file) {
         const formData = new FormData();
         formData.append("file", file);
-            fetch("https://uploads.meower.org/icons", {
-                method: "POST",
-                headers: {
-                    "Authorization": storage.get("token")
-                },
-                body: formData
-            })
+        fetch(`${uploads}/icons`, {
+            method: "POST",
+            headers: {
+                "Authorization": storage.get("token")
+            },
+            body: formData
+        })
             .then(uploadResponse => uploadResponse.json())
             .then(uploadData => {
                 const avatarId = uploadData.id;
@@ -616,12 +617,12 @@ async function fetchChatData() {
 
     for (let chatData of sortedChats) {
         let chatInfo = {};
-        
+
         chatInfo.nickname = chatData.nickname || `${chatData.members.find(v => v !== storage.get("username"))}`;
         chatInfo.nickname = chatInfo.nickname.sanitize();
 
         if (chatData.type === 0) {
-            chatInfo.chatIcon = chatData.icon ? `https://uploads.meower.org/icons/${chatData.icon}` : 'src/assets/images/chat.jpg';
+            chatInfo.chatIcon = chatData.icon ? `${uploads}/icons/${chatData.icon}` : 'src/assets/images/chat.jpg';
         } else {
             const user = chatData.members.find(v => v !== storage.get("username"));
             let userData = await getUser(`${user}`);
@@ -645,36 +646,36 @@ async function shareImage(url) {
     const response = await fetch(url);
     const blob = await response.blob();
     const filesArray = [
-      new File(
-        [blob],
-        url.split('/').pop(),
-        {
-          type: "image/jpeg",
-          lastModified: new Date().getTime()
-        }
-     )
+        new File(
+            [blob],
+            url.split('/').pop(),
+            {
+                type: "image/jpeg",
+                lastModified: new Date().getTime()
+            }
+        )
     ];
 
     let shareData = {
-      files: filesArray,
+        files: filesArray,
     };
 
     if (!navigator.canShare) {
-      closeImage();
-      openAlert({
-          title: 'Error',
-          message: `Share API Unavailable`
-      })
-      return;
+        closeImage();
+        openAlert({
+            title: 'Error',
+            message: `Share API Unavailable`
+        })
+        return;
     }
 
     if (!navigator.canShare(shareData)) {
-      closeImage();
-      openAlert({
-          title: 'Error',
-          message: `Share data unavailable or invalid`
-      })
-      return;
+        closeImage();
+        openAlert({
+            title: 'Error',
+            message: `Share data unavailable or invalid`
+        })
+        return;
     }
     navigator.share(shareData)
 }
@@ -688,8 +689,8 @@ function toggleBlock(user) {
         toggle = 2;
         blockedUsers[user] = true;
     }
-    
-    fetch(`https://api.meower.org/users/${user}/relationship`, {
+
+    fetch(`${api}/users/${user}/relationship`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
@@ -699,12 +700,12 @@ function toggleBlock(user) {
             state: toggle
         })
     })
-    .then(response => response.json())
-    .then(data => {
-    })
-    .catch(error => {
-        console.error("error:", error);
-    });
+        .then(response => response.json())
+        .then(data => {
+        })
+        .catch(error => {
+            console.error("error:", error);
+        });
     closeModal();
     if (toggle === 2) {
         openAlert({
@@ -729,7 +730,7 @@ function toggleBlock(user) {
 function deleteChat(chatId) {
     closeModal();
     delete chatCache[chatId];
-    fetch(`https://api.meower.org/chats/${chatId}`, {
+    fetch(`${api}/chats/${chatId}`, {
         method: "DELETE",
         headers: { token: storage.get("token") }
     });
@@ -737,7 +738,6 @@ function deleteChat(chatId) {
         chatList();
     }
 }
-
 
 function favoriteChat(chatId) {
     favoritedChats = favoritedChats.filter(_chatId => chatCache[_chatId]);
@@ -747,7 +747,7 @@ function favoriteChat(chatId) {
     } else {
         favoritedChats.push(chatId);
     }
-    fetch("https://api.meower.org/me/config", {
+    fetch(`${api}/me/config`, {
         method: "PATCH",
         headers: {
             token: storage.get("token"),
@@ -776,5 +776,26 @@ function lurkMode(x) {
         } else if (page === 'settings') {
             settingsPage();
         }
+    }
+}
+
+async function getFriends() {
+    try {
+        const response = await fetch(`${api}/me/friends`, {
+            method: "GET",
+            headers: {
+                token: storage.get("token"),
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error('There was a problem with the fetch operation:', error);
+        return [];
     }
 }

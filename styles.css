@@ -22,7 +22,7 @@
     --app-700: #2b2738;
     --app-800: #343043;
     --app-900: #3e3b50;
-    
+
     --app-accent: #8a7dd5;
 
     --titlebar: rgba(14, 13, 19, 0.8);
@@ -63,9 +63,7 @@
     --brand-purple-dark: #2B2347;
 }
 
-@media (prefers-color-scheme: dark) {
-
-}
+@media (prefers-color-scheme: dark) {}
 
 *::-webkit-scrollbar {
     width: 0px;
@@ -99,11 +97,13 @@ body {
     position: fixed;
 }
 
-button, input {
+button,
+input {
     font-family: 'GG Sans', sans-serif;
 }
 
-ul, ol {
+ul,
+ol {
     padding-left: 20px;
     margin: 0;
 }
@@ -124,7 +124,8 @@ a {
     color: var(--app-link);
 } */
 
-textarea, input[type="text"] {
+textarea,
+input[type="text"] {
     resize: none;
     outline: none;
 }
@@ -159,13 +160,13 @@ iframe {
     left: 0;
     overflow: hidden;
 
-    transition: transform 0.5s cubic-bezier(.2,0,0,1), 
-    opacity 0.5s cubic-bezier(.2,0,0,1),
-    border-radius 0.5s cubic-bezier(.2,0,0,1);
+    transition: transform 0.5s cubic-bezier(.2, 0, 0, 1),
+        opacity 0.5s cubic-bezier(.2, 0, 0, 1),
+        border-radius 0.5s cubic-bezier(.2, 0, 0, 1);
 }
 
 .fade {
-    transform: scale3d(0.8,0.8,0.8) translate3d(0,20px,0);
+    transform: scale3d(0.8, 0.8, 0.8) translate3d(0, 20px, 0);
     border-radius: 40px;
     opacity: 0.5;
 }
@@ -285,7 +286,7 @@ iframe {
     transition: transform 0.2s ease;
 }
 
-.nav-item:active .nav-item-inner{
+.nav-item:active .nav-item-inner {
     transform: scale(0.9);
 }
 
@@ -312,7 +313,8 @@ iframe {
     width: 100%;
     background: var(--app-200);
     overflow: auto;
-    overscroll-behavior: initial;}
+    overscroll-behavior: initial;
+}
 
 .content.max {
     padding: 0;
@@ -323,6 +325,7 @@ iframe {
     flex-direction: column;
     overflow-x: hidden;
 }
+
 /* 
 .chats::before {
     position: fixed;
@@ -355,7 +358,7 @@ iframe {
 .chat-wrapper {
     background: var(--app-300);
     box-sizing: border-box;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
     display: flex;
     flex-direction: row;
     gap: 6px;
@@ -415,7 +418,8 @@ iframe {
     flex-shrink: 0;
 }
 
-.chat-icon.online::after, .chat-icon-svg.online::after {
+.chat-icon.online::after,
+.chat-icon-svg.online::after {
     content: '';
     position: absolute;
     bottom: 0px;
@@ -428,7 +432,8 @@ iframe {
     pointer-events: none;
 }
 
-.chat-icon.attention::after, .chat-icon-svg.attention::after {
+.chat-icon.attention::after,
+.chat-icon-svg.attention::after {
     content: '';
     position: absolute;
     bottom: 0px;
@@ -441,7 +446,10 @@ iframe {
     pointer-events: none;
 }
 
-.favourite .chat-icon.online::after, .favourite .chat-icon.attention::after, .favourite .chat-icon-svg.online::after, .favourite .chat-icon-svg.attention::after {
+.favourite .chat-icon.online::after,
+.favourite .chat-icon.attention::after,
+.favourite .chat-icon-svg.online::after,
+.favourite .chat-icon-svg.attention::after {
     border: 4px solid var(--app-400);
 }
 
@@ -458,7 +466,7 @@ iframe {
     background: var(--app-700);
 }
 
-.chat-icon-svg > svg {
+.chat-icon-svg>svg {
     width: 50%;
     height: 50%;
     color: var(--app-text);
@@ -480,7 +488,7 @@ iframe {
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .chat-option.grey {
@@ -594,13 +602,13 @@ iframe {
     border-radius: 5px;
 }
 
-.login-input:focus + label {
+.login-input:focus+label {
     font-weight: 600;
     color: var(--brand-purple);
 }
 
-.login-input:focus + label,
-.login-input.filled + label {
+.login-input:focus+label,
+.login-input.filled+label {
     top: -10px;
     left: 5px;
     font-size: .75em;
@@ -615,7 +623,7 @@ iframe {
     background: var(--brand-purple);
     color: var(--app-text);
     font-weight: 600;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .login-button:active {
@@ -633,7 +641,7 @@ iframe {
     width: 100%;
     height: 100%;
     background: transparent;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .modal-outer.open {
@@ -714,7 +722,7 @@ iframe {
     font-size: 1.05em;
     font-weight: 500;
     font-family: 'GG Sans';
-    transition: background 0.2s cubic-bezier(.2,0,0,1)
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1)
 }
 
 .modal-button:active {
@@ -734,6 +742,7 @@ iframe {
     /* box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset; */
     border: 6px solid var(--modal-400);
     box-sizing: border-box;
+    margin-top: 36px;
 }
 
 .modal-icon.online::after {
@@ -774,7 +783,7 @@ iframe {
     width: 100%;
     top: 0;
     left: 0;
-    height: 96px;
+    height: 120px;
 }
 
 .profile-settings .modal-banner {
@@ -810,7 +819,9 @@ iframe {
     background: transparent;
 }
 
-.profile-section > p, .profile-section > span, .profile-section > blockquote > p {
+.profile-section>p,
+.profile-section>span,
+.profile-section>blockquote>p {
     margin: 0;
 }
 
@@ -1003,7 +1014,7 @@ iframe {
     gap: 2px;
 }
 
-.settings-about > img {
+.settings-about>img {
     width: 24px;
     height: 24px;
     border: 1px solid #ffffff25;
@@ -1039,7 +1050,7 @@ iframe {
     box-sizing: border-box;
 }
 
-:active > .toggle {
+:active>.toggle {
     border: 2px solid var(--app-800);
 }
 
@@ -1054,7 +1065,7 @@ iframe {
     color: var(--app-800);
 }
 
-:active > .toggle svg {
+:active>.toggle svg {
     opacity: 1;
 }
 
@@ -1164,7 +1175,7 @@ iframe {
     flex: 1;
 }
 
-.sp-in-list > span {
+.sp-in-list>span {
     text-wrap: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -1199,7 +1210,7 @@ iframe {
     justify-content: center;
     align-items: center;
     transform: scale(1);
-    transition: all cubic-bezier(.2,-.25,0,1.6) 0.2s;
+    transition: all cubic-bezier(.2, -.25, 0, 1.6) 0.2s;
 }
 
 .theme-option:active {
@@ -1276,10 +1287,10 @@ iframe {
 .message-button svg {
     width: 16px;
     height: 16px;
-    transition: all cubic-bezier(.2,-.25,0,1.6) 0.2s;
+    transition: all cubic-bezier(.2, -.25, 0, 1.6) 0.2s;
 }
 
-.message-button:active > svg {
+.message-button:active>svg {
     transform: scale(0.85);
 }
 
@@ -1310,7 +1321,7 @@ iframe {
     width: 56px;
 }
 
-.message-send:active > svg {
+.message-send:active>svg {
     transform: translateX(5px);
 }
 
@@ -1366,7 +1377,7 @@ iframe {
     width: 100%;
     height: 100%;
     background: transparent;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .alert-outer.open {
@@ -1430,7 +1441,7 @@ iframe {
     width: 100%;
     height: 100%;
     background: transparent;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .view-image-outer.open {
@@ -1498,7 +1509,10 @@ iframe {
     max-height: 100vh;
 }
 
-.image-view, .embed, .emoji, .emoji-icon {
+.image-view,
+.embed,
+.emoji,
+.emoji-icon {
     font-family: 'Reddit Mono', monospace;
     font-size: 0.9em;
     white-space: pre-wrap;
@@ -1568,7 +1582,7 @@ iframe {
     gap: 10px;
     padding: 5px 8px;
     position: relative;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .post.active {
@@ -1876,7 +1890,8 @@ img.embed:active {
     box-sizing: border-box;
 }
 
-.remove-reply svg, .remove-reply {
+.remove-reply svg,
+.remove-reply {
     width: 20px;
     height: 20px;
 }
@@ -1907,7 +1922,7 @@ img.embed:active {
     align-items: center;
     justify-content: space-between;
     font-weight: 500;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .post-modal-button:active {
@@ -2069,7 +2084,8 @@ img.embed:active {
     justify-content: center;
 }
 
-.skeleton-chat-title, .skeleton-chat-preview {
+.skeleton-chat-title,
+.skeleton-chat-preview {
     display: block;
     height: 1lh;
     margin: 5px 0;
@@ -2112,7 +2128,8 @@ img.embed:active {
     flex: 0 0 auto;
 }
 
-.chat-emoji-button:active, .emoji-button:active {
+.chat-emoji-button:active,
+.emoji-button:active {
     opacity: 0.8;
 }
 
@@ -2125,12 +2142,14 @@ img.embed:active {
     scrollbar-width: none;
 }
 
-.emojis-outer::-webkit-scrollbar, .chats-row::-webkit-scrollbar {
+.emojis-outer::-webkit-scrollbar,
+.chats-row::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
 
-.emojis-outer::-webkit-scrollbar-thumb, .chats-row::-webkit-scrollbar-thumb {
+.emojis-outer::-webkit-scrollbar-thumb,
+.chats-row::-webkit-scrollbar-thumb {
     background-color: transparent;
 }
 
@@ -2224,8 +2243,8 @@ img.embed:active {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
-  }
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
+}
 
 .save-profile-button:active {
     background-color: var(--brand-purple-dark);
@@ -2575,7 +2594,8 @@ img.embed:active {
     border-radius: 100px;
 }
 
-.user-results, .chats-results {
+.user-results,
+.chats-results {
     display: flex;
     overflow-x: scroll;
     gap: 10px;
@@ -2670,7 +2690,7 @@ img.embed:active {
     font-size: 1.05em;
     font-weight: 500;
     font-family: 'GG Sans';
-    transition: background 0.2s cubic-bezier(.2,0,0,1);
+    transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
 }
 
 .plugin-button:active {

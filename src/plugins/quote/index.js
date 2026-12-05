@@ -1,5 +1,5 @@
 const originalFunction = postModal
-postModal = function(id){
+postModal = function (id) {
     originalFunction(id);
 
     const modalBody = document.querySelector(".modal-body");
@@ -10,8 +10,8 @@ postModal = function(id){
 }
 
 async function makeQuote(postid) {
-    const data = await fetch(`https://api.meower.org/posts?id=${postid}`, {headers: {token: storage.get("token")}}).then(res => res.json());
-    const avatarUrl = `${data.author.avatar ? `https://uploads.meower.org/icons/${data.author.avatar}` : `assets/images/default.jpg`}`;
+    const data = await fetch(`https://api.meower.org/posts?id=${postid}`, { headers: { token: storage.get("token") } }).then(res => res.json());
+    const avatarUrl = `${data.author.avatar ? `${uploads}/icons/${data.author.avatar}` : `assets/images/default.jpg`}`;
 
     if (data.p) {
         const avatarImg = new Image();
@@ -98,7 +98,7 @@ async function makeQuote(postid) {
             const link = document.createElement('a');
             link.href = url;
             link.download = `quote-${postid}.png`;
-//          link.click();
+            //          link.click();
 
             const response = await fetch(url);
             const blob = await response.blob();

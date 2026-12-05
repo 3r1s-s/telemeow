@@ -3,10 +3,10 @@ function addAttachment(file) {
     const formData = new FormData();
     const element = document.createElement('div');
 
-    const attachment = {file};
+    const attachment = { file };
     attachment.req = new Promise((resolve, reject) => {
         attachment.cancel = (message) => {
-            if (message) openAlert({title: "Error", message: 'There was an error uploading your attachment.'});
+            if (message) openAlert({ title: "Error", message: 'There was an error uploading your attachment.' });
             xhr.abort();
             element.remove();
             pendingAttachments = pendingAttachments.filter(item => item !== attachment);
@@ -36,7 +36,7 @@ function addAttachment(file) {
                 img.onclick = () => {
                     openImage(reader.result);
                 };
-    
+
                 const attachmentMedia = document.createElement("div");
                 attachmentMedia.classList.add("attachment-media");
                 attachmentMedia.appendChild(img);
@@ -57,10 +57,10 @@ function addAttachment(file) {
             const attachmentWrapper = element.querySelector(".attachment-wrapper")
             attachmentWrapper.insertBefore(attachmentOther, attachmentWrapper.querySelector(".delete-attach"));
         }
-        
+
         document.querySelector('.attachments-wrapper').appendChild(element);
 
-        xhr.open("POST", "https://uploads.meower.org/attachments");
+        xhr.open("POST", `${uploads}/attachments`);
         xhr.setRequestHeader("Authorization", storage.get("token"));
         xhr.upload.onprogress = (ev) => {
             const percentage = `${Number((ev.loaded / ev.total) * 100).toFixed(2)}%`;
@@ -76,7 +76,7 @@ function addAttachment(file) {
         };
         xhr.onerror = (error) => {
             attachment.cancel(error);
-            openAlert({title: "Error", message: error});
+            openAlert({ title: "Error", message: error });
         };
         formData.append("file", file);
         xhr.send(formData);
@@ -88,7 +88,7 @@ function selectFiles() {
     input.type = 'file';
     input.multiple = true;
     input.click();
-    input.onchange = function(e) {
+    input.onchange = function (e) {
         for (const file of e.target.files) {
             addAttachment(file);
         }
@@ -99,9 +99,9 @@ function selectFiles() {
 function attach(attachment) {
     let link;
     if (attachment.filename) {
-        link = `https://uploads.meower.org/attachments/${attachment.id}/${attachment.filename}`;
+        link = `${uploads}/attachments/${attachment.id}/${attachment.filename}`;
     } else {
-        link = `https://uploads.meower.org/attachments/${attachment.id}`;
+        link = `${uploads}/attachments/${attachment.id}`;
     }
     if (link) {
         const baseURL = link.split('?')[0];
@@ -132,7 +132,7 @@ function attach(attachment) {
             mediaElement.setAttribute("alt", fileName);
             mediaElement.setAttribute("title", fileName);
             mediaElement.classList.add("embed");
-            
+
             element.appendChild(mediaElement);
 
             element.innerHTML += `
@@ -151,7 +151,7 @@ function attach(attachment) {
             mediaElement.setAttribute("alt", fileName);
             mediaElement.setAttribute("title", fileName);
             mediaElement.classList.add("embed");
-            
+
             element.appendChild(mediaElement);
             embeddedElement = element;
         } else {

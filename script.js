@@ -1,4 +1,7 @@
-const server = 'wss://server.meower.org?v=1';
+// const server = 'wss://server.meower.org?v=1';
+const server = 'wss://meower-cl.joshattic.us?v=1';
+const api = 'https://meower-api.joshattic.us';
+const uploads = 'https://meower-uploads.joshattic.us';
 const home = 'https://eris.pages.dev/telemeow';
 
 let page = '';
@@ -189,11 +192,11 @@ const theme = (() => {
     };
 })();
 
-String.prototype.sanitize = function() { 
+String.prototype.sanitize = function () {
     return this.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;').replace(/`/g, '&#96;').replace(/'/g, '&#39;');
 };
 
-String.prototype.highlight = function() {
+String.prototype.highlight = function () {
     return this.replace(/(^|\s|<p>)@([\w-]+)(?![^<]*?<\/code>)/g, (match, prefix, username) => {
         return `${prefix}<span id="username" class="highlight" onclick="openProfile('${username}')">@${username}</span>`;
     });
@@ -201,20 +204,20 @@ String.prototype.highlight = function() {
 
 const device = {
     is: {
-      iPhone: /iPhone/.test(navigator.userAgent),
-      iPad: /iPad/.test(navigator.userAgent),
-      iOS: /iPhone|iPad|iPod/.test(navigator.userAgent),
-      android: /Android/.test(navigator.userAgent),
-      mobile: /Mobi|Android/i.test(navigator.userAgent) // matches most mobile browsers
+        iPhone: /iPhone/.test(navigator.userAgent),
+        iPad: /iPad/.test(navigator.userAgent),
+        iOS: /iPhone|iPad|iPod/.test(navigator.userAgent),
+        android: /Android/.test(navigator.userAgent),
+        mobile: /Mobi|Android/i.test(navigator.userAgent) // matches most mobile browsers
     },
     prefers: {
-      language: navigator.language || navigator.userLanguage,
-      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      reducedTransparency: window.matchMedia('(prefers-reduced-transparency: reduce)').matches
+        language: navigator.language || navigator.userLanguage,
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        reducedTransparency: window.matchMedia('(prefers-reduced-transparency: reduce)').matches
     },
     supports: {
-      share: typeof navigator.share === 'function',
-      directDownload: 'download' in document.createElement('a')
+        share: typeof navigator.share === 'function',
+        directDownload: 'download' in document.createElement('a')
     },
     userAgent: navigator.userAgent
 };
@@ -256,8 +259,8 @@ function loginPage() {
         </div>
     `;
 
-    document.querySelectorAll('.login-input').forEach(function(input) {
-        input.addEventListener('input', function() {
+    document.querySelectorAll('.login-input').forEach(function (input) {
+        input.addEventListener('input', function () {
             if (this.value) {
                 this.classList.add('filled');
             } else {
@@ -291,9 +294,9 @@ function authenticate(user, pass, otp) {
         buttons: false,
     });
 
-    fetch("https://api.meower.org/auth/login", {
+    fetch(`${api}/auth/login`, {
         method: "POST",
-        headers: {'Content-Type': 'application/json'},
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             username: user,
             password: pass,
@@ -322,14 +325,14 @@ function logout() {
 function chatsPage() {
     page = 'chats';
     document.querySelectorAll('.active').forEach(element => element.classList.remove('active'));
-    document.querySelector('.nav').getElementsByClassName('nav-item')[0].classList.add('active');
+    document.querySelector('.nav').querySelector('.nav-item#chats').classList.add('active');
     titlebar.set('TeleMeow');
     titlebar.clear(false);
     titlebar.show();
     titlebar.back();
-    
+
     navigation.show();
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.style = ``;
     content.classList.remove('max');
 
@@ -400,7 +403,7 @@ async function chatList(x) {
         `;
     }
 
-// put a gc icon next to gc names
+    // put a gc icon next to gc names
     let sortedChats = [];
     let favedChats = Object.values(chatCache).filter(chat => favoritedChats.includes(chat._id)).sort((a, b) => {
         return b.last_active - a.last_active;
@@ -416,13 +419,13 @@ async function chatList(x) {
         let attention = '';
         let action = '';
         let isfave = favoritedChats.includes(chatData._id) ? 'favourite' : '';
-        let recent ='';
+        let recent = '';
 
         nickname = chatData.nickname || `${chatData.members.find(v => v !== storage.get("username"))}`;
         nickname = nickname.sanitize();
         if (chatData.type === 0) {
             if (chatData.icon) {
-                chatIcon = `https://uploads.meower.org/icons/${chatData.icon}`;
+                chatIcon = `${uploads}/icons/${chatData.icon}`;
             } else {
                 chatIcon = 'src/assets/images/chat.jpg';
             }
@@ -444,7 +447,7 @@ async function chatList(x) {
             } else {
                 postCont = '';
             }
-            
+
             if (postCache[chatData._id][0].author && postCache[chatData._id][0].author._id === storage.get("username")) {
                 recent = 'You: ' + (postCont || '').sanitize();
             } else if (postCache[chatData._id][0].author && postCache[chatData._id][0].author._id) {
@@ -495,7 +498,7 @@ function chatPage(chatId) {
 
     navigation.hide();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.innerHTML = ``;
 
     let name;
@@ -595,7 +598,7 @@ function createPost(data) {
     let attachments = document.createElement('div');
     attachments.classList.add('post-attachments');
     if (data.attachments && data.attachments.length > 2 && settings.get('disableMosaic') !== 'true') attachments.classList.add('attachment-grid');
-    if (data.attachments) {        
+    if (data.attachments) {
         data.attachments.forEach(attachment => {
             const g = attach(attachment);
             attachments.appendChild(g);
@@ -609,11 +612,11 @@ function createPost(data) {
 
     let reactions = document.createElement('div');
     reactions.classList.add('post-reactions');
-    if (data.reactions) {        
+    if (data.reactions) {
         data.reactions.forEach(reaction => {
             let emoji;
             if (!reaction.emoji.match(/[\u1000-\uFFFF]/)) {
-                emoji = `<img class="emoji" src="https://uploads.meower.org/emojis/${reaction.emoji.sanitize()}">`;
+                emoji = `<img class="emoji" src="${uploads}/emojis/${reaction.emoji.sanitize()}">`;
             } else {
                 emoji = reaction.emoji;
             }
@@ -629,7 +632,7 @@ function createPost(data) {
 
     let replies = document.createElement('div');
     replies.classList.add('post-replies');
-    if (data.reply_to) {        
+    if (data.reply_to) {
         data.reply_to.forEach(reply => {
             if (reply) {
                 if (blockedUsers[reply.author._id]) {
@@ -694,7 +697,7 @@ function createPost(data) {
         </div>
         `;
 
-    return post;
+        return post;
     }
 
     let post = `
@@ -716,7 +719,7 @@ function createPost(data) {
             </div> 
         </div>
         `;
-    
+
     const placeholder = document.getElementById(`placeholder-${data.nonce}`);
     if (placeholder) placeholder.remove();
 
@@ -760,7 +763,7 @@ function skeletonChats() {
 function settingsPage() {
     page = 'settings';
     document.querySelectorAll('.active').forEach(element => element.classList.remove('active'));
-    document.querySelector('.nav').getElementsByClassName('nav-item')[1].classList.add('active');
+    document.querySelector('.nav').querySelector('.nav-item#settings').classList.add('active');
     titlebar.set('Settings');
     titlebar.clear(false);
     titlebar.show();
@@ -768,7 +771,7 @@ function settingsPage() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.style = ``;
 
     content.innerHTML = `
@@ -787,7 +790,7 @@ function settingsPage() {
                 <div class="menu-button" onclick="debugPage()"><span>Debug</span>${icon.arrow}</div>
             </div>
             <div class="settings-options">
-                ${ lurking ? `<div class="menu-button" onclick="lurkMode(false)"><span>Exit Lurk Mode</span>${icon.arrow}</div>` : `<div class="menu-button" onclick="openAlert({title: 'Lurk Mode',message: 'You will appear offline but be unable to open chats.',buttons: [{text: 'OK',action: 'lurkMode(true)'},{text: 'Cancel',action: 'closeAlert()'}]});"><span>Lurk Mode</span>${icon.arrow}</div>`}
+                ${lurking ? `<div class="menu-button" onclick="lurkMode(false)"><span>Exit Lurk Mode</span>${icon.arrow}</div>` : `<div class="menu-button" onclick="openAlert({title: 'Lurk Mode',message: 'You will appear offline but be unable to open chats.',buttons: [{text: 'OK',action: 'lurkMode(true)'},{text: 'Cancel',action: 'closeAlert()'}]});"><span>Lurk Mode</span>${icon.arrow}</div>`}
                 <div class="menu-button" onclick="openAlert({title: 'Log Out',message: 'Are you sure you want to log out?',buttons: [{text: 'Log Out',action: 'logout()'}, {text: 'Cancel',action: 'closeAlert()'}]})"><span>Log Out</span>${icon.arrow}</div>
             </div>
             <div class="settings-about">
@@ -807,7 +810,7 @@ function settingsGeneral() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.style = ``;
 
     content.innerHTML = `
@@ -868,10 +871,10 @@ function settingsProfile() {
         titlebar.set(``);
         titlebar.clear(true);
         titlebar.back(`settingsPage()`);
-    
+
         navigation.show();
         content.classList.remove('max');
-        content.scrollTo(0,0);
+        content.scrollTo(0, 0);
         content.style = `background: var(--modal-400);`;
 
         md.disable(['image']);
@@ -879,7 +882,7 @@ function settingsProfile() {
         const newlineregex = /\n\n/g;
         const lastfmregex = /\|lastfm:([^|]+)\|/;
         const match = data.quote.match(regex);
-        
+
         pronouns = match ? match[1] : "";
         let lastfmuser = data.quote.match(lastfmregex);
         lastfmuser = lastfmuser ? lastfmuser[1] : "";
@@ -936,14 +939,14 @@ function settingsAppearance() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
 
     content.innerHTML = `
         <div class="settings appearance">
             <div class="theme-preview">
                 <div class="post" id="b68ab58a-998e-4f4e-8814-5cd1fe2223bb">
                     <div class="avatar-outer">
-                        <div class="avatar" style="--image: url(https://uploads.meower.org/icons/6jYao4k1dannG9oN32dBVLbK);"></div>
+                        <div class="avatar" style="--image: url(${uploads}/icons/6jYao4k1dannG9oN32dBVLbK);"></div>
                     </div>
                     <div class="post-wrapper">
                         <div class="post-info">
@@ -1008,7 +1011,7 @@ function settingsAccounts() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.style = ``;
 
     content.innerHTML = `
@@ -1028,7 +1031,7 @@ function settingsSafety() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.innerHTML = ``;
     content.style = ``;
 
@@ -1040,7 +1043,7 @@ function settingsSafety() {
             const g = document.createElement('div');
             g.classList.add('menu-button');
             g.setAttribute('onclick', `toggleBlock('${user}')`);
-            
+
             return getUser(user).then(data => {
                 g.innerHTML = `<span class="menu-user"><div class="avatar-small" style="--image: ${avatar(data).css};"></div>${user}</span><span>Unblock</span>`;
                 blockedUsersSection.append(g);
@@ -1048,7 +1051,7 @@ function settingsSafety() {
         }
         return Promise.resolve();
     });
-    
+
     Promise.all(promises).then(() => {
         content.innerHTML = `
             <div class="settings">
@@ -1058,7 +1061,47 @@ function settingsSafety() {
             </div>
         `;
     });
-    
+
+}
+
+function friendsPage() {
+    page = 'friends';
+    document.querySelectorAll('.active').forEach(element => element.classList.remove('active'));
+    document.querySelector('.nav').querySelector('.nav-item#friends').classList.add('active');
+    titlebar.set('Friends');
+    titlebar.clear(false);
+    titlebar.show();
+    titlebar.back();
+
+    content.classList.remove('max');
+    content.scrollTo(0, 0);
+    content.style = ``;
+
+    content.innerHTML = `
+        <div class="chats">
+
+        </div>
+    `;
+
+    loadFriends()
+}
+
+async function loadFriends() {
+    const friends = await getFriends();
+
+    const chatsContainer = content.querySelector('.chats');
+
+    if (!friends || friends.length === 0) {
+        chatsContainer.innerHTML = `<p>No friends found.</p>`;
+        return;
+    }
+
+    console.log(friends.friends)
+    chatsContainer.innerHTML = friends.friends.map(friend => `
+        <div class="friend-item">
+            <span>${friend}</span>
+        </div>
+    `).join('');
 }
 
 function inboxPage() {
@@ -1070,7 +1113,7 @@ function inboxPage() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.style = ``;
 
     content.innerHTML = `
@@ -1090,7 +1133,7 @@ function debugPage() {
 
     navigation.show();
     content.classList.remove('max');
-    content.scrollTo(0,0);
+    content.scrollTo(0, 0);
     content.style = ``;
 
     let data = JSON.parse(localStorage.getItem('tele-data')).settings;
