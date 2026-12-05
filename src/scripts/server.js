@@ -799,3 +799,30 @@ async function getFriends() {
         return [];
     }
 }
+
+function removeFriend(username) {
+    closeAlert();
+    fetch(`${api}/users/${username}/relationship`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+            "token": storage.get("token")
+        },
+        body: JSON.stringify({ state: 0 })
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            if (page === 'friends') {
+                loadFriends();
+            }
+        })
+        .catch(error => {
+            console.error("error:", error);
+            openAlert({
+                title: 'Error',
+                message: `Unable to remove ${username} from your friends.`
+            });
+        });
+}

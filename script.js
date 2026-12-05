@@ -1091,17 +1091,46 @@ async function loadFriends() {
 
     const chatsContainer = content.querySelector('.chats');
 
-    if (!friends || friends.length === 0) {
+    if (!friends || !friends.friends || friends.friends.length === 0) {
         chatsContainer.innerHTML = `<p>No friends found.</p>`;
         return;
     }
 
-    console.log(friends.friends)
-    chatsContainer.innerHTML = friends.friends.map(friend => `
-        <div class="friend-item">
-            <span>${friend}</span>
-        </div>
-    `).join('');
+    let friendList = '';
+    for (const friend of friends.friends) {
+        const username = typeof friend === 'string' ? friend : friend._id;
+        const userData = await getUser(username);
+        const online = userList.includes(username) ? 'online' : '';
+        friendList += `
+            <div class="chat">
+                <div class="chat-wrapper" onclick="openProfile('${username}')">
+                    <div class="chat-icon ${online}" style="--image: url('${avatar(userData).url}')"></div>
+                    <div class="chat-text">
+                        <span class="chat-title">${username.sanitize()}</span>
+                        <span class="chat-preview">${online ? 'Online' : 'Offline'}</span>
+                    </div>
+                </div>
+                <div class="chat-options">
+                    <div class="chat-option blue" onclick="openUserChat('${username}')">${icon.send}</div>
+                    <div class="chat-option red" onclick="confirmRemoveFriend('${username}')">${icon.delete}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    chatsContainer.innerHTML = friendList;
+    chatScrolling();
+}
+
+function confirmRemoveFriend(username) {
+    openAlert({
+        title: 'Remove Friend',
+        message: `Are you sure you want to remove ${username} from your friends?`,
+        buttons: [
+            { text: 'Remove', action: `removeFriend('${username}')` },
+            { text: 'Cancel', action: 'closeAlert()' }
+        ]
+    });
 }
 
 function inboxPage() {
